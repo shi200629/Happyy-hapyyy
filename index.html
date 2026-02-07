@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise Sir Ji! 🎀</title>
+    <style>
+        body { 
+            margin: 0; font-family: 'Arial', sans-serif; 
+            background-color: #ffeef2;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='0' y='30' font-size='25'%3E💋%3C/text%3E%3C/svg%3E");
+            text-align: center; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; 
+        }
+        .box { background: rgba(255, 255, 255, 0.95); padding: 25px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 85%; max-width: 400px; position: relative; z-index: 10; }
+        .hidden { display: none; }
+        h1 { color: #ff4d6d; font-size: 22px; }
+        button { padding: 12px 25px; margin: 10px; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; font-size: 16px; background: #ff4d6d; color: white; }
+        .no-btn { background: #ddd; color: #333; position: absolute; }
+        .cracker-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+        .real-cake { width: 200px; height: 200px; cursor: pointer; animation: rotateCake 10s linear infinite; border-radius: 50%; border: 5px solid #ff4d6d; }
+        @keyframes rotateCake { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .cat-gif { width: 100%; max-width: 220px; border-radius: 15px; margin-top: 15px; border: 3px solid #ff4d6d; }
+    </style>
+</head>
+<body>
+
+    <iframe id="youtube-player" width="0" height="0" src="" frameborder="0" allow="autoplay"></iframe>
+
+    <div id="step1" class="box">
+        <h1>Heloooo sir ji🎀❤<br>Are you excited for your birthday?</h1>
+        <div style="height: 100px; position: relative;">
+            <button onclick="playMusicAndNext(2)">Yes</button>
+            <button class="no-btn" id="no1" onmouseover="moveBtn('no1')">No</button>
+        </div>
+    </div>
+
+    <div id="step2" class="box hidden">
+        <h1>Are you REALLY excited for your birthday? 😍</h1>
+        <div style="height: 100px; position: relative;">
+            <button onclick="showCelebration()">Yes</button>
+            <button class="no-btn" id="no2" onmouseover="moveBtn('no2')">No</button>
+        </div>
+    </div>
+
+    <div id="step3" class="box hidden">
+        <h1 style="font-size: 28px;">HAPPY BIRTHDAY SIR JI ❤️</h1>
+        <p style="font-weight: bold;">I love you so much <br>Have a great night🧸🥂😉</p>
+        <button onclick="nextStep(4)">Let's Celebrate Your Bdy!</button>
+        <canvas id="fireworks" class="cracker-canvas"></canvas>
+    </div>
+
+    <div id="step4" class="box hidden">
+        <h1>Cut the Cake! 🔪</h1>
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=1000&auto=format&fit=crop" id="cake" class="real-cake" onclick="cutCake()">
+        <p id="cake-msg">Tap on the cake to cut!</p>
+    </div>
+
+    <div id="step5" class="box hidden">
+        <h1>Mwaaaah! 😘💗🎁</h1>
+        <img src="https://media.tenor.com/9u_1p0v70fIAAAAC/peach-goma.gif" class="cat-gif">
+        <p>Happppyyyyyy Birthdayyyyy Mere Baccha!</p>
+    </div>
+
+    <script>
+        function playMusicAndNext(n) {
+            // "Chota Baccha" YouTube audio link
+            document.getElementById('youtube-player').src = "https://www.youtube.com/embed/U-fU6_Q9vNo?autoplay=1";
+            nextStep(n);
+        }
+
+        function moveBtn(id) {
+            const btn = document.getElementById(id);
+            btn.style.left = Math.random() * 70 + '%';
+            btn.style.top = Math.random() * 70 + '%';
+        }
+
+        function nextStep(n) {
+            document.querySelectorAll('.box').forEach(b => b.classList.add('hidden'));
+            document.getElementById('step' + n).classList.remove('hidden');
+        }
+
+        function showCelebration() {
+            nextStep(3);
+            startFireworks();
+        }
+
+        function cutCake() {
+            const cake = document.getElementById('cake');
+            cake.src = "https://img.freepik.com/premium-photo/slice-chocolate-cake-with-cream-plate_23-2148835061.jpg";
+            document.getElementById('cake-msg').innerText = "Cake Cut Gaya! ❤️";
+            setTimeout(() => nextStep(5), 2500);
+        }
+
+        function startFireworks() {
+            const canvas = document.getElementById('fireworks');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+            let parts = [];
+            for(let i=0; i<150; i++) parts.push({x: Math.random()*canvas.width, y: canvas.height, vx: Math.random()*4-2, vy: Math.random()*-15-5, c: 'hsl('+Math.random()*360+',100%,50%)'});
+            function draw() {
+                ctx.clearRect(0,0,canvas.width, canvas.height);
+                parts.forEach(p => {
+                    ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI*2); ctx.fill();
+                    p.x += p.vx; p.y += p.vy; p.vy += 0.15;
+                });
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+    </script>
+</body>
+</html>
